@@ -58,7 +58,10 @@ jobs:
               implementation("androidx.compose.material:material-icons-extended")
           }
           EOF
-
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Build APK
         run: gradle assembleDebug
 
@@ -66,4 +69,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SARECM-SPORTS-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ap/build/outputs/apk/debug/app-debug.apk
