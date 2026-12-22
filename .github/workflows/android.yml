@@ -20,18 +20,22 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          fi
+          "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Install SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Prepare Android project
+      - name: Prepare project
         run: |
           mkdir -p app/src/main/java/com/sarecm/sports
-          mkdir -p app/src/main/res
+          mkdir -p app/src/main/res/values
           mv AndroidManifest.xml app/src/main/AndroidManifest.xml
           mv MainActivity.kt app/src/main/java/com/sarecm/sports/MainActivity.kt
-          mkdir -p app/src/main/res/values
+
           cat > app/build.gradle.kts <<'EOF'
           plugins {
               id("com.android.application")
@@ -58,10 +62,12 @@ jobs:
               implementation("androidx.compose.material:material-icons-extended")
           }
           EOF
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Build APK
         run: gradle assembleDebug
 
@@ -69,4 +75,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SARECM-SPORTS-APK
-          path: ap/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
