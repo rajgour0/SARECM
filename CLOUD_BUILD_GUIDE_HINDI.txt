@@ -1,0 +1,11 @@
+SARECM SPORTS — PHONE SE CLOUD APK BUILD
+
+1. GitHub par sign in karke New repository banao; naam: sarecm-sports.
+2. Repository ko Public ya Private rakh sakte ho. Private bhi chalegi.
+3. Is ZIP ke andar ke saare files/folders repository ke main branch me upload karo. .github folder bhi zaroor upload hona chahiye.
+4. Repository me Actions tab kholo.
+5. 'Build SARECM SPORTS APK' workflow select karke Run workflow dabao (ya main branch par files push karte hi automatic build chalega).
+6. Build complete hone par workflow run kholo, neeche Artifacts me sarecm-sports-debug-apk download karo.
+7. ZIP extract karke app-debug.apk phone me install karo.
+
+NOTE: GitHub account chahiye. APK debug build hai. Pehli build ko kuch minute lag sakte hain.
